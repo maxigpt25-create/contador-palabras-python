@@ -1,0 +1,87 @@
+# Generate the CV PDF with the provided photo
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Image, Table, TableStyle
+from reportlab.lib.styles import getSampleStyleSheet
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.units import cm
+
+photo_path = "/mnt/data/agus.jpg"
+pdf_path = "/mnt/data/CV_Agustina_Valiente.pdf"
+
+styles = getSampleStyleSheet()
+
+name = Paragraph("<b>Agustina Ximena Valiente</b>", styles['Title'])
+contact = Paragraph(
+"Fontana, Chaco, Argentina<br/>"
+"Tel: 3625-223058<br/>"
+"Email: valienteagustinaximena@gmail.com",
+styles['Normal']
+)
+
+profile_title = Paragraph("<b>Perfil Profesional</b>", styles['Heading3'])
+profile_text = Paragraph(
+"Persona responsable, dinámica y orientada a la atención al cliente. "
+"Experiencia en ventas, manejo de caja y trato directo con el público. "
+"Se destaca por la buena comunicación con los clientes, el trabajo en equipo "
+"y la capacidad de adaptarse a entornos de trabajo con ritmo rápido.",
+styles['Normal']
+)
+
+exp_title = Paragraph("<b>Experiencia Laboral</b>", styles['Heading3'])
+exp_text = Paragraph(
+"<b>Atención al Cliente – Kiosco 24</b><br/>"
+"• Atención directa al público<br/>"
+"• Venta de productos y manejo de caja<br/>"
+"• Reposición de mercadería<br/><br/>"
+"<b>Cajera / Atención al Cliente – Despensa San Antonio</b><br/>"
+"• Cobro en efectivo<br/>"
+"• Atención personalizada a clientes<br/>"
+"• Organización de productos y control básico de stock<br/><br/>"
+"<b>Barman – Mitre Iclub</b><br/>"
+"• Preparación de bebidas<br/>"
+"• Atención al público en barra<br/>"
+"• Trabajo bajo presión en eventos",
+styles['Normal']
+)
+
+edu_title = Paragraph("<b>Educación</b>", styles['Heading3'])
+edu_text = Paragraph(
+"Secundario Completo – E.E.S N° 92 'Luisa Sereul de Mausnier'<br/>"
+"Educación Primaria – E.E.P N°1031 'Aledo Luis Meloni'",
+styles['Normal']
+)
+
+skills_title = Paragraph("<b>Habilidades</b>", styles['Heading3'])
+skills_text = Paragraph(
+"• Atención al cliente<br/>"
+"• Manejo de caja<br/>"
+"• Trabajo en equipo<br/>"
+"• Resolución de conflictos<br/>"
+"• Organización y responsabilidad",
+styles['Normal']
+)
+
+img = Image(photo_path, width=5*cm, height=7*cm)
+
+header = Table([[img, [name, contact]]], colWidths=[6*cm, 10*cm])
+header.setStyle(TableStyle([("VALIGN",(0,0),(-1,-1),"TOP")]))
+
+story = [
+    header,
+    Spacer(1,15),
+    profile_title,
+    profile_text,
+    Spacer(1,10),
+    exp_title,
+    exp_text,
+    Spacer(1,10),
+    edu_title,
+    edu_text,
+    Spacer(1,10),
+    skills_title,
+    skills_text
+]
+
+doc = SimpleDocTemplate(pdf_path, pagesize=A4)
+doc.build(story)
+
+pdf_path
